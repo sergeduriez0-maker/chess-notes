@@ -1,10 +1,43 @@
-[
-  {
-    "elo": 400,
-    "notes": [
-      "If pawn is challenged early : capture",
-      "Opening : two pans in the center if possible",
-      "Opening : develop pieces then castle"
-    ]
-  }
-]
+{
+  "tags": [
+    {
+      "id": "opening",
+      "name": "Opening",
+      "icon": "♞"
+    },
+    {
+      "id": "endgame",
+      "name": "Endgame",
+      "icon": "♚"
+    },
+    {
+      "id": "tactics",
+      "name": "Tactics",
+      "icon": "♛"
+    },
+    {
+      "id": "general",
+      "name": "General principles",
+      "icon": "📖"
+    }
+  ],
+  "sections": [
+    {
+      "elo": 400,
+      "notes": [
+        {
+          "text": "If pawn is challenged early : capture",
+          "tag": "general"
+        },
+        {
+          "text": "Opening : two pans in the center if possible",
+          "tag": "opening"
+        },
+        {
+          "text": "Opening : develop pieces then castle",
+          "tag": "general"
+        }
+      ]
+    }
+  ]
+}
