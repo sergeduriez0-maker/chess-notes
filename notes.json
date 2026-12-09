@@ -26,6 +26,10 @@
       "elo": 400,
       "notes": [
         {
+          "text": "Stop hanging pieces in one move",
+          "tag": "general"
+        },
+        {
           "text": "If pawn is challenged early : capture",
           "tag": "opening"
         },
