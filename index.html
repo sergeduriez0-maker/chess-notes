@@ -43,6 +43,7 @@
   .sec-head .num { font-size: 34px; font-weight: 800; letter-spacing: -.03em; color: var(--cream); }
   .sec-head .lbl { font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--green); text-transform: uppercase; }
   .sec-head .count { margin-left: auto; color: var(--muted); font-size: 13px; }
+  .sec-head .pc { color: var(--green); font-size: 26px; line-height: 1; letter-spacing: -.05em; align-self: center; margin-right: 2px; }
 
   .grp { display: flex; align-items: center; gap: 8px; margin: 18px 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .grp .ic { color: var(--green); font-size: 17px; line-height: 1; width: 20px; text-align: center; letter-spacing: 0; }
@@ -90,7 +91,6 @@
     <h1><span class="mark" id="mark">♟</span>Chess Notes</h1>
     <button class="icon-btn" id="editBtn" aria-label="Edit">✎</button>
   </header>
-  <p class="sub" id="sub">Read before every game.</p>
 
   <div id="setup">
     <p>One-time setup per device to save edits. Create a fine-grained GitHub token for this repo only (Contents: Read and write), then paste it here.</p>
@@ -257,14 +257,12 @@
     list.innerHTML = "";
     document.body.classList.toggle("editing", editing);
 
-    const maxElo = Math.max.apply(null, data.sections.map((s) => +s.elo || 0).concat([0]));
-    $("mark").textContent = txt(pieceFor(maxElo));
-
     data.sections.forEach((sec) => {
       const s = document.createElement("section");
       const head = document.createElement("div");
       head.className = "sec-head";
-      head.innerHTML = '<span class="num"></span><span class="lbl">elo</span><span class="count"></span>';
+      head.innerHTML = '<span class="pc"></span><span class="num"></span><span class="lbl">elo</span><span class="count"></span>';
+      head.querySelector(".pc").textContent = txt(pieceFor(+sec.elo));
       head.querySelector(".num").textContent = sec.elo;
       head.querySelector(".count").textContent = sec.notes.length ? sec.notes.length + (sec.notes.length === 1 ? " note" : " notes") : "";
       s.appendChild(head);
