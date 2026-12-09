@@ -221,7 +221,6 @@
       toast("Load failed (" + (e.message || e.name) + ")", true);
       if (!load.retried) { load.retried = true; setTimeout(load, 2500); }
     }
-    }
     render();
   }
 
@@ -317,7 +316,6 @@
     });
 
     renderTools();
-    $("sub").textContent = editing ? "Editing — new notes go to the top section." : "Read before every game.";
     $("editBtn").classList.toggle("on", editing);
     $("editBtn").textContent = editing ? "✓" : "✎";
   }
