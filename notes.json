@@ -31,6 +31,10 @@
       "elo": 400,
       "notes": [
         {
+          "text": "Checks, Captures, Attacks",
+          "tag": "mantra"
+        },
+        {
           "text": "Spot one movers",
           "tag": "tactics"
         },
