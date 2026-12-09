@@ -26,6 +26,10 @@
       "elo": 400,
       "notes": [
         {
+          "text": "Spot one movers",
+          "tag": "tactics"
+        },
+        {
           "text": "Punish one move mistakes",
           "tag": "general"
         },
