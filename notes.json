@@ -1,3 +1,8 @@
 [
-  { "elo": 400, "notes": [] }
+  {
+    "elo": 400,
+    "notes": [
+      "Opening : develop pieces then castle"
+    ]
+  }
 ]
