@@ -22,75 +22,63 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { background: var(--bg); }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; background: var(--bg); color: var(--text);
     font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-    padding: env(safe-area-inset-top) 0 calc(48px + env(safe-area-inset-bottom));
+    padding: env(safe-area-inset-top) 0 calc(60px + env(safe-area-inset-bottom));
   }
   .wrap { max-width: 640px; margin: 0 auto; padding: 0 20px; }
-
-  /* checkerboard strip */
   .strip {
-    height: 14px;
-    background:
-      conic-gradient(var(--green-dim) 25%, var(--cream) 0 50%, var(--green-dim) 0 75%, var(--cream) 0) 0 0 / 28px 28px;
-    opacity: .85;
+    height: 14px; opacity: .85;
+    background: conic-gradient(var(--green-dim) 25%, var(--cream) 0 50%, var(--green-dim) 0 75%, var(--cream) 0) 0 0 / 28px 28px;
   }
-
   header { display: flex; align-items: center; justify-content: space-between; padding: 28px 0 8px; }
   h1 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin: 0; display: flex; align-items: center; gap: 10px; }
-  h1 .knight { color: var(--green); font-size: 30px; line-height: 1; }
-  .icon-btn {
-    background: var(--card); border: 1px solid var(--line); color: var(--text);
-    width: 42px; height: 42px; border-radius: 12px; font-size: 18px; cursor: pointer;
-  }
+  h1 .mark { color: var(--green); font-size: 30px; line-height: 1; letter-spacing: -.05em; }
+  .icon-btn { background: var(--card); border: 1px solid var(--line); color: var(--text); width: 42px; height: 42px; border-radius: 12px; font-size: 18px; cursor: pointer; }
   .icon-btn.on { background: var(--green); color: #14200c; border-color: var(--green); }
   .sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
 
-  /* sections */
-  section { margin: 0 0 28px; }
-  .sec-head { display: flex; align-items: baseline; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 4px; }
+  section { margin: 0 0 30px; }
+  .sec-head { display: flex; align-items: baseline; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
   .sec-head .num { font-size: 34px; font-weight: 800; letter-spacing: -.03em; color: var(--cream); }
   .sec-head .lbl { font-size: 13px; font-weight: 700; letter-spacing: .14em; color: var(--green); text-transform: uppercase; }
   .sec-head .count { margin-left: auto; color: var(--muted); font-size: 13px; }
 
+  .grp { display: flex; align-items: center; gap: 8px; margin: 18px 0 2px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .grp .ic { color: var(--green); font-size: 17px; line-height: 1; width: 20px; text-align: center; letter-spacing: 0; }
+
   ul { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  li:last-child { border-bottom: 0; }
-  li::before { content: "♟"; color: var(--green-dim); font-size: 16px; line-height: 1.6; flex: none; }
+  li { display: flex; gap: 12px; align-items: flex-start; padding: 9px 0; }
+  li::before { content: "•"; color: var(--green); font-size: 20px; line-height: 1.35; flex: none; width: 10px; }
   li .t { flex: 1; outline: none; word-break: break-word; white-space: pre-wrap; }
   .editing li .t { background: rgba(255,255,255,.03); border-radius: 6px; padding: 0 6px; margin: 0 -6px; }
   li .x { background: none; border: 0; color: var(--danger); font-size: 18px; padding: 0 4px; cursor: pointer; display: none; }
-  .editing li .x { display: block; }
+  li .tagsel { display: none; width: auto; max-width: 110px; font-size: 13px; padding: 4px 6px; border-radius: 8px; }
+  .editing li .x, .editing li .tagsel { display: block; }
   .empty { color: var(--muted); font-style: italic; padding: 14px 0; }
 
-  /* edit tools */
   .tools { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 28px; gap: 10px; flex-direction: column; }
   .editing .tools { display: flex; }
   .row { display: flex; gap: 8px; }
-  input, textarea {
+  input, textarea, select {
     width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--line);
     border-radius: 10px; padding: 11px 12px; font: inherit; font-size: 16px;
   }
-  input:focus, textarea:focus { outline: 2px solid var(--green-dim); border-color: transparent; }
-  .btn {
-    background: var(--green); color: #14200c; border: 0; border-radius: 10px; padding: 0 16px;
-    font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; min-height: 44px;
-  }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--green-dim); border-color: transparent; }
+  .btn { background: var(--green); color: #14200c; border: 0; border-radius: 10px; padding: 0 16px; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; min-height: 44px; }
   .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
   .row input.small { max-width: 110px; }
   .label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .hr { height: 1px; background: var(--line); margin: 4px 0; }
 
-  /* setup + toast */
+  .picker { display: flex; flex-wrap: wrap; gap: 6px; }
+  .picker button { width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--cream); font-size: 20px; cursor: pointer; }
+  .picker button.sel { background: var(--green); color: #14200c; border-color: var(--green); }
+
   #setup { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 24px; }
   #setup p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
   #setup .field { margin-bottom: 10px; }
-  #toast {
-    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
-    background: var(--cream); color: #1b1f1a; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600;
-    opacity: 0; transition: .25s; pointer-events: none;
-  }
+  #toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); background: var(--cream); color: #1b1f1a; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; opacity: 0; transition: .25s; pointer-events: none; }
   #toast.show { opacity: 1; transform: translate(-50%, 0); }
   #toast.err { background: var(--danger); color: #fff; }
 </style>
@@ -99,12 +87,13 @@
 <div class="strip"></div>
 <div class="wrap" id="app">
   <header>
-    <h1><span class="knight">♞</span>Chess Notes</h1>
+    <h1><span class="mark" id="mark">♟</span>Chess Notes</h1>
     <button class="icon-btn" id="editBtn" aria-label="Edit">✎</button>
   </header>
+  <p class="sub" id="sub">Read before every game.</p>
 
   <div id="setup">
-    <p>One-time setup to save edits. Create a fine-grained GitHub token for this repo only (Contents: Read and write), then paste it here.</p>
+    <p>One-time setup per device to save edits. Create a fine-grained GitHub token for this repo only (Contents: Read and write), then paste it here.</p>
     <div class="field"><div class="label">Repo (owner/name)</div><input id="repoIn" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
     <div class="field"><div class="label">Token</div><input id="tokenIn" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"></div>
     <div class="row"><button class="btn" id="saveCfg">Save</button><button class="btn ghost" id="clearCfg">Remove token</button></div>
@@ -113,12 +102,27 @@
   <div class="tools">
     <div class="label">Add note</div>
     <textarea id="noteIn" rows="2" placeholder="New note goes to the top section…"></textarea>
-    <div class="row"><button class="btn" id="addNote" style="flex:1">Add note</button></div>
-    <div class="label" style="margin-top:6px">New elo section</div>
+    <div class="row">
+      <select id="tagSel" aria-label="Tag"></select>
+      <button class="btn" id="addNote">Add note</button>
+    </div>
+
+    <div class="hr"></div>
+    <div class="label">New tag</div>
+    <div class="row">
+      <input id="tagName" placeholder="Tag name" autocapitalize="off">
+      <button class="btn" id="addTag">Add tag</button>
+    </div>
+    <div class="picker" id="picker"></div>
+
+    <div class="hr"></div>
+    <div class="label">New elo section</div>
     <div class="row">
       <input id="eloIn" class="small" type="number" inputmode="numeric" placeholder="800">
       <button class="btn" id="addSec" style="flex:1">Add section on top</button>
     </div>
+
+    <div class="hr"></div>
     <button class="btn ghost" id="cfgBtn">Token settings</button>
   </div>
 
@@ -131,8 +135,42 @@
   const $ = (id) => document.getElementById(id);
   const LS = { token: "cn_token", repo: "cn_repo", cache: "cn_cache" };
   const PATH = "notes.json";
-  let data = [{ elo: 400, notes: [] }];
+  const ICONS = ["♟", "♞", "♝", "♜", "♛", "♚", "?", "!", "📖"];
+  const DEFAULT_TAGS = [
+    { id: "opening", name: "Opening", icon: "♞" },
+    { id: "endgame", name: "Endgame", icon: "♚" },
+    { id: "tactics", name: "Tactics", icon: "♛" },
+    { id: "general", name: "General principles", icon: "📖" },
+  ];
+  const txt = (s) => s.replace(/[♟♞♝♜♛♚]/g, (m) => m + "︎");
+
+  let data = { tags: JSON.parse(JSON.stringify(DEFAULT_TAGS)), sections: [{ elo: 400, notes: [] }] };
   let editing = false;
+  let pickIcon = ICONS[0];
+
+  function normalize(j) {
+    const o = Array.isArray(j) ? { sections: j } : j || {};
+    const tags = o.tags && o.tags.length ? o.tags : JSON.parse(JSON.stringify(DEFAULT_TAGS));
+    const fallback = (tags.find((t) => t.id === "general") || tags[0]).id;
+    let sections = (o.sections || []).map((s) => ({
+      elo: s.elo,
+      notes: (s.notes || []).map((n) => (typeof n === "string" ? { text: n, tag: fallback } : n)),
+    }));
+    if (!sections.length) sections = [{ elo: 400, notes: [] }];
+    return { tags, sections };
+  }
+
+  function pieceFor(e) {
+    if (e >= 1200) return "♚";
+    if (e >= 1100) return "♜♜";
+    if (e >= 1000) return "♛";
+    if (e >= 900) return "♜";
+    if (e >= 800) return "♞♝";
+    if (e >= 700) return "♝";
+    if (e >= 600) return "♞";
+    if (e >= 500) return "♟♟";
+    return "♟";
+  }
 
   const get = (k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } };
   const set = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
@@ -156,7 +194,6 @@
 
   const b64enc = (s) => { const b = new TextEncoder().encode(s); let r = ""; b.forEach((c) => (r += String.fromCharCode(c))); return btoa(r); };
   const b64dec = (s) => { const r = atob(s.replace(/\s/g, "")); return new TextDecoder().decode(Uint8Array.from(r, (c) => c.charCodeAt(0))); };
-
   const api = () => "https://api.github.com/repos/" + repo() + "/contents/" + PATH;
   const hdr = () => ({ Authorization: "Bearer " + token(), Accept: "application/vnd.github+json" });
 
@@ -172,10 +209,10 @@
         if (!r.ok) throw new Error(r.status);
         json = await r.json();
       }
-      data = json; set(LS.cache, JSON.stringify(json));
+      data = normalize(json); set(LS.cache, JSON.stringify(data));
     } catch (e) {
       const c = get(LS.cache);
-      if (c) { try { data = JSON.parse(c); } catch (_) {} toast("Offline — showing saved copy", true); }
+      if (c) { try { data = normalize(JSON.parse(c)); } catch (_) {} toast("Offline — showing saved copy", true); }
     }
     render();
   }
@@ -199,11 +236,31 @@
     });
   }
 
+  function tagOf(id) { return data.tags.find((t) => t.id === id) || { id, name: id, icon: "•" }; }
+
+  function renderTools() {
+    const sel = $("tagSel"), keep = sel.value;
+    sel.innerHTML = "";
+    data.tags.forEach((t) => { const o = document.createElement("option"); o.value = t.id; o.textContent = txt(t.icon) + "  " + t.name; sel.appendChild(o); });
+    if (keep && data.tags.some((t) => t.id === keep)) sel.value = keep;
+    const p = $("picker"); p.innerHTML = "";
+    ICONS.forEach((ic) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = txt(ic);
+      if (ic === pickIcon) b.className = "sel";
+      b.addEventListener("click", () => { pickIcon = ic; renderTools(); });
+      p.appendChild(b);
+    });
+  }
+
   function render() {
     const list = $("list");
     list.innerHTML = "";
     document.body.classList.toggle("editing", editing);
-    data.forEach((sec, si) => {
+
+    const maxElo = Math.max.apply(null, data.sections.map((s) => +s.elo || 0).concat([0]));
+    $("mark").textContent = txt(pieceFor(maxElo));
+
+    data.sections.forEach((sec) => {
       const s = document.createElement("section");
       const head = document.createElement("div");
       head.className = "sec-head";
@@ -211,38 +268,62 @@
       head.querySelector(".num").textContent = sec.elo;
       head.querySelector(".count").textContent = sec.notes.length ? sec.notes.length + (sec.notes.length === 1 ? " note" : " notes") : "";
       s.appendChild(head);
+
       if (!sec.notes.length) {
         const e = document.createElement("div"); e.className = "empty"; e.textContent = "No notes yet."; s.appendChild(e);
       } else {
-        const ul = document.createElement("ul");
-        sec.notes.forEach((n, ni) => {
-          const li = document.createElement("li");
-          const t = document.createElement("span"); t.className = "t"; t.textContent = n;
-          t.contentEditable = editing ? "true" : "false";
-          t.addEventListener("blur", () => {
-            const v = t.textContent.trim();
-            if (v === n) return;
-            if (!v) sec.notes.splice(ni, 1); else sec.notes[ni] = v;
-            save(); render();
+        const order = data.tags.map((t) => t.id);
+        sec.notes.forEach((n) => { if (order.indexOf(n.tag) < 0) order.push(n.tag); });
+        order.forEach((tid) => {
+          const idxs = [];
+          sec.notes.forEach((n, i) => { if (n.tag === tid) idxs.push(i); });
+          if (!idxs.length) return;
+          const tg = tagOf(tid);
+          const g = document.createElement("div"); g.className = "grp";
+          const ic = document.createElement("span"); ic.className = "ic"; ic.textContent = txt(tg.icon);
+          const nm = document.createElement("span"); nm.textContent = tg.name;
+          g.append(ic, nm); s.appendChild(g);
+
+          const ul = document.createElement("ul");
+          idxs.forEach((i) => {
+            const n = sec.notes[i];
+            const li = document.createElement("li");
+            const t = document.createElement("span"); t.className = "t"; t.textContent = n.text;
+            t.contentEditable = editing ? "true" : "false";
+            t.addEventListener("blur", () => {
+              const v = t.textContent.trim();
+              if (v === n.text) return;
+              if (!v) sec.notes.splice(sec.notes.indexOf(n), 1); else n.text = v;
+              save(); render();
+            });
+            const ts = document.createElement("select"); ts.className = "tagsel"; ts.setAttribute("aria-label", "Change tag");
+            data.tags.forEach((x) => { const o = document.createElement("option"); o.value = x.id; o.textContent = txt(x.icon) + " " + x.name; ts.appendChild(o); });
+            ts.value = n.tag;
+            ts.addEventListener("change", () => { n.tag = ts.value; save(); render(); });
+            const x = document.createElement("button"); x.className = "x"; x.textContent = "✕"; x.setAttribute("aria-label", "Delete note");
+            x.addEventListener("click", () => { sec.notes.splice(sec.notes.indexOf(n), 1); save(); render(); });
+            li.append(t, ts, x); ul.appendChild(li);
           });
-          const x = document.createElement("button"); x.className = "x"; x.textContent = "✕"; x.setAttribute("aria-label", "Delete note");
-          x.addEventListener("click", () => { sec.notes.splice(ni, 1); save(); render(); });
-          li.append(t, x); ul.appendChild(li);
+          s.appendChild(ul);
         });
-        s.appendChild(ul);
       }
-      if (editing && si === 0 && !sec.notes.length) { /* top section receives new notes */ }
       list.appendChild(s);
     });
+
+    renderTools();
     $("sub").textContent = editing ? "Editing — new notes go to the top section." : "Read before every game.";
     $("editBtn").classList.toggle("on", editing);
     $("editBtn").textContent = editing ? "✓" : "✎";
   }
 
-  $("editBtn").addEventListener("click", () => {
+  $("editBtn").addEventListener("click", async () => {
     editing = !editing;
-    if (editing && !token()) { $("setup").style.display = "block"; $("repoIn").value = repo(); }
-    if (!editing) $("setup").style.display = "none";
+    if (editing) {
+      if (!token()) { $("setup").style.display = "block"; $("repoIn").value = repo(); }
+      await load(); // start from the freshest copy so devices don't overwrite each other
+    } else {
+      $("setup").style.display = "none";
+    }
     render();
   });
   $("cfgBtn").addEventListener("click", () => { $("setup").style.display = "block"; $("repoIn").value = repo(); window.scrollTo({ top: 0, behavior: "smooth" }); });
@@ -254,13 +335,23 @@
 
   $("addNote").addEventListener("click", () => {
     const v = $("noteIn").value.trim(); if (!v) return;
-    if (!data.length) data.unshift({ elo: 400, notes: [] });
-    data[0].notes.unshift(v); $("noteIn").value = ""; save(); render();
+    data.sections[0].notes.unshift({ text: v, tag: $("tagSel").value });
+    $("noteIn").value = ""; save(); render();
+  });
+  $("addTag").addEventListener("click", () => {
+    const name = $("tagName").value.trim(); if (!name) return;
+    let id = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "tag", base = id, k = 2;
+    while (data.tags.some((t) => t.id === id)) id = base + "-" + k++;
+    data.tags.push({ id, name, icon: pickIcon });
+    $("tagName").value = ""; save(); render(); $("tagSel").value = id;
   });
   $("addSec").addEventListener("click", () => {
     const v = parseInt($("eloIn").value, 10); if (!v) return;
-    data.unshift({ elo: v, notes: [] }); $("eloIn").value = ""; save(); render();
+    data.sections.unshift({ elo: v, notes: [] }); $("eloIn").value = ""; save(); render();
   });
+
+  // pick up changes made on another device when you come back to the page
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !editing) load(); });
 
   render(); load();
 })();
