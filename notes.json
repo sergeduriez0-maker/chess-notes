@@ -31,6 +31,10 @@
       "elo": 400,
       "notes": [
         {
+          "text": "The C and D pawns are friends",
+          "tag": "general"
+        },
+        {
           "text": "Checks, Captures, Attacks",
           "tag": "mantra"
         },
