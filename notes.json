@@ -31,6 +31,10 @@
       "elo": 400,
       "notes": [
         {
+          "text": "Rooks belong in the center",
+          "tag": "mantra"
+        },
+        {
           "text": "The C and D pawns are friends",
           "tag": "general"
         },
