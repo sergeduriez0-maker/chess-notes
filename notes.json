@@ -31,6 +31,10 @@
       "elo": 400,
       "notes": [
         {
+          "text": "Don't trade your powerful pieces when attacking",
+          "tag": "tactics"
+        },
+        {
           "text": "Rooks belong in the center",
           "tag": "mantra"
         },
