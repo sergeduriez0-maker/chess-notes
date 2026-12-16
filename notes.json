@@ -28,6 +28,10 @@
   ],
   "sections": [
     {
+      "elo": 500,
+      "notes": []
+    },
+    {
       "elo": 400,
       "notes": [
         {
