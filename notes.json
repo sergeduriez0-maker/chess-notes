@@ -36,6 +36,10 @@
       "elo": 500,
       "notes": [
         {
+          "text": "Who controls the open files?",
+          "tag": "theory"
+        },
+        {
           "text": "Doubled pawns on the outskirts of the board are bad",
           "tag": "general"
         },
