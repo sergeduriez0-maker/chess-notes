@@ -24,6 +24,11 @@
       "id": "mantra",
       "name": "Mantra",
       "icon": "!"
+    },
+    {
+      "id": "theory",
+      "name": "Theory",
+      "icon": "📖"
     }
   ],
   "sections": [
