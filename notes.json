@@ -36,6 +36,10 @@
       "elo": 500,
       "notes": [
         {
+          "text": "Doubled pawns on the outskirts of the board are bad",
+          "tag": "general"
+        },
+        {
           "text": "Which pieces fight for light and dark squares, what is your strength?",
           "tag": "theory"
         }
