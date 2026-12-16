@@ -34,7 +34,12 @@
   "sections": [
     {
       "elo": 500,
-      "notes": []
+      "notes": [
+        {
+          "text": "Which pieces fight for light and dark squares, what is your strength?",
+          "tag": "theory"
+        }
+      ]
     },
     {
       "elo": 400,
