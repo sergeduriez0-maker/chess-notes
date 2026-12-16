@@ -36,6 +36,10 @@
       "elo": 500,
       "notes": [
         {
+          "text": "When a piece is attacked: defend, retreat or create a stronger threat",
+          "tag": "general"
+        },
+        {
           "text": "Who controls the open files?",
           "tag": "theory"
         },
