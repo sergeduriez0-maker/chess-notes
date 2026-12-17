@@ -36,6 +36,10 @@
       "elo": 500,
       "notes": [
         {
+          "text": "The queen cannot hunt alone on a full board",
+          "tag": "general"
+        },
+        {
           "text": "When you bring your queen out, look out for the enemy bishops",
           "tag": "tactics"
         },
