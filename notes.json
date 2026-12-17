@@ -36,6 +36,10 @@
       "elo": 500,
       "notes": [
         {
+          "text": "It's better to start attacking the king with a rook than a queen",
+          "tag": "tactics"
+        },
+        {
           "text": "Look for variations when calculating",
           "tag": "tactics"
         },
