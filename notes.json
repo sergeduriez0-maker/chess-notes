@@ -36,6 +36,10 @@
       "elo": 500,
       "notes": [
         {
+          "text": "Look for variations when calculating",
+          "tag": "tactics"
+        },
+        {
           "text": "The queen cannot hunt alone on a full board",
           "tag": "general"
         },
