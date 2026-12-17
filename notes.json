@@ -36,6 +36,10 @@
       "elo": 500,
       "notes": [
         {
+          "text": "When you bring your queen out, look out for the enemy bishops",
+          "tag": "tactics"
+        },
+        {
           "text": "When a piece is attacked: defend, retreat or create a stronger threat",
           "tag": "general"
         },
