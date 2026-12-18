@@ -36,6 +36,10 @@
       "elo": 600,
       "notes": [
         {
+          "text": "Your pieces need room to breathe",
+          "tag": "general"
+        },
+        {
           "text": "Can't fight pawns with pieces",
           "tag": "general"
         },
