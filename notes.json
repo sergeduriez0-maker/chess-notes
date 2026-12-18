@@ -34,7 +34,12 @@
   "sections": [
     {
       "elo": 600,
-      "notes": []
+      "notes": [
+        {
+          "text": "Rooks go to the second rank of the opponent",
+          "tag": "endgame"
+        }
+      ]
     },
     {
       "elo": 500,
