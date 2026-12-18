@@ -36,6 +36,10 @@
       "elo": 600,
       "notes": [
         {
+          "text": "Can't fight pawns with pieces",
+          "tag": "general"
+        },
+        {
           "text": "Rooks go to the second rank of the opponent",
           "tag": "endgame"
         }
